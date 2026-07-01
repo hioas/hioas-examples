@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: usm-application
+  profiles:
+    active: @spring.profiles.active@
+  threads:
+    virtual:
+      enabled: true

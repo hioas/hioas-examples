@@ -1,0 +1,86 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: usm-application
+  mvc:
+    static-path-pattern: /**
+    async:
+      request-timeout: 30000
+  web:
+    resources:
+      static-locations:
+        - classpath:/META-INF/resources/
+        - classpath:/static/
+        - classpath:/public/
+        - classpath:META-INF/resources/webjars
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    deserialization:
+      adjust-dates-to-context-time-zone: false
+    serialization:
+      write-dates-as-timestamps: false
+    mapper:
+      accept_case_insensitive_enums: true
+    default-property-inclusion: non_null
+    generator:
+      write-numbers-as-strings: true
+  jmx:
+    enabled: false
+
+  # session 配置
+  session:
+    store-type: none
+    # session 30 天过期
+    timeout: 2592000
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://115.159.24.40:13306/usm?rewriteBatchedStatements=true&useSSL=false&loadBalanceConnectionGroup=hina-cloud-service
+    username: root
+    password: ${MYSQL_PASS40}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+      validation-timeout: 2000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 0
+
+
+server:
+  port: 18080
+  servlet:
+    # cookie 30 天过期
+    session:
+      cookie:
+        max-age: 2592000
+
+
+# springdoc-openapi项目配置
+springdoc:
+  cache:
+    disabled: true
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  group-configs:
+    - group: 'endpoint'
+      paths-to-match: '/**'
+      packages-to-scan: com.hioas.example.crud.endpoint
+
+  #    - group: 'dynamic'
+  #      paths-to-match: '/**'
+  #      packages-to-scan: com.hina.usm.endpoint.example.dynamic
+  paths-to-match: '/**'
+
+
+logging:
+  level:
+    root: info
+
+
