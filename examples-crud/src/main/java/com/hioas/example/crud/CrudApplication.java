@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.util.TimeZone;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"com.hioas.example.crud", "com.hioas.framework"})
 @EnableDynamicEndpoints(basePackages="com.hioas.example.crud.endpoint")
 @MapperScan("com.hioas.example.crud.mapper")
 public class CrudApplication {

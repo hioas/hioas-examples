@@ -50,6 +50,18 @@ spring:
       leak-detection-threshold: 0
 
 
+mybatis-flex:
+  # 全局配置
+  configuration:
+    # 下划线转驼峰
+    map-underscore-to-camel-case: true
+    # 日志实现
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  admin-config:
+    enable: true
+    endpoint: http://admin-host:8080/message/collect
+    secret-key: secretKey
+
 server:
   port: 18080
   servlet:
